@@ -6,8 +6,8 @@ const puppeteer = require('puppeteer');
         const page = await browser.newPage();
         await page.setViewport({ width: 1280, height: 800 });
         
-        console.log('Navigating to http://localhost:5173...');
-        await page.goto('http://localhost:5173', { waitUntil: 'networkidle2' });
+        console.log('Navigating to http://localhost:3000...');
+        await page.goto('http://localhost:3000', { waitUntil: 'networkidle2' });
         
         console.log('Wait 3 seconds...');
         await new Promise(r => setTimeout(r, 3000));

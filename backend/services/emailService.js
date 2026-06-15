@@ -9,7 +9,7 @@ const { sendTicketMail } = require('../utils/sendEmail');
  */
 exports.sendBookingConfirmation = async (user, event, pdfBuffer, bookingDetails) => {
     try {
-        const publicUrl = process.env.PUBLIC_URL || (process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',')[0].trim() : 'http://localhost:5173');
+        const publicUrl = process.env.PUBLIC_URL || (process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',')[0].trim() : 'http://localhost:3000');
         const downloadUrl = `${publicUrl}/api/ticket/download/${bookingDetails.ticketId}`;
 
         const emailMessage = `
@@ -105,7 +105,7 @@ exports.sendBookingConfirmation = async (user, event, pdfBuffer, bookingDetails)
  */
 exports.sendPartialPaymentConfirmation = async (user, event, qrDataUrl, bookingDetails) => {
     try {
-        const publicUrl = process.env.PUBLIC_URL || (process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',')[0].trim() : 'http://localhost:5173');
+        const publicUrl = process.env.PUBLIC_URL || (process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',')[0].trim() : 'http://localhost:3000');
         const paymentUrl = `${publicUrl}/remaining-payment/${bookingDetails.bookingId}`;
 
         const emailMessage = `

@@ -114,12 +114,14 @@ class FirebaseRealtimeService {
 
     getFirebaseClients() {
         const firebaseConfig = getFirebaseConfig();
-        const hasRequiredConfig = firebaseConfig?.apiKey && firebaseConfig?.projectId && firebaseConfig?.appId;
+        const hasRequiredConfig = firebaseConfig?.apiKey && 
+                                  firebaseConfig?.apiKey !== 'AIzaSyCKD-Qz6VHHh105iz4EnQHIezIrCwXbCL0' &&
+                                  firebaseConfig?.projectId && 
+                                  firebaseConfig?.appId;
 
         if (!hasRequiredConfig) {
             if (!this.warnedMissingConfig) {
-                // Suppress missing firebase config warning to avoid scaring the user during deployment without realtime features
-                // console.warn('[FIREBASE REALTIME] Missing frontend Firebase config. Realtime listeners are disabled.');
+                console.warn('[FIREBASE REALTIME] Invalid or placeholder Firebase API Key detected. Realtime listeners are disabled.');
                 this.warnedMissingConfig = true;
             }
             return null;

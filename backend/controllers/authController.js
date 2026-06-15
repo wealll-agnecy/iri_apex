@@ -300,7 +300,7 @@ exports.forgotPassword = async (req, res, next) => {
     const resetToken = user.getResetPasswordToken();
     await user.save({ validateBeforeSave: false });
 
-    const siteUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',')[0].trim();
+    const siteUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').split(',')[0].trim();
     const resetUrl = `${siteUrl}/reset-password/${resetToken}`;
     const message = `<h1>Reset Password</h1><p>Reset link: <a href="${resetUrl}">${resetUrl}</a></p>`;
 

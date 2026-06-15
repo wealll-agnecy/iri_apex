@@ -1,378 +1,363 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-    FaCalendarAlt,
-    FaMapMarkerAlt,
-    FaTicketAlt,
-    FaGlobe,
-    FaStar,
-    FaUsers,
-    FaShieldAlt,
-    FaClock,
-    FaArrowRight,
-    FaCertificate,
-    FaChartLine,
-    FaUserTie,
-    FaMagic,
-    FaCrown,
-    FaGift,
-    FaTrophy
-} from 'react-icons/fa';
 import './IriLandingPage.css';
 
-const IriLandingPage = () => {
-    const navigate = useNavigate();
+const IriLanding = () => {
+  const navigate = useNavigate();
 
-    const handleBookNow = (packageName) => {
-        navigate('/iri-booking', { state: { plan: packageName } });
-    };
+  const handleBookNow = (e) => {
+    e.preventDefault();
+    navigate('/iri-booking', { state: { plan: 'Regular' } });
+  };
+  const topics = [
+    { title: "Waterproof No Makeup Look", desc: "Master the art of the 'no makeup' look using local products, perfectly waterproofed for any occasion." },
+    { title: "Glass Skin Photo Finish", desc: "Achieve the coveted long-wear glass skin effect that looks flawless both in person and on camera." },
+    { title: "Brazilian Makeup Look", desc: "Learn the vibrant, contoured, and highly stylized techniques of Brazilian makeup artistry." },
+    { title: "Drag Proof & Smudge Proof", desc: "Advanced techniques for creating makeup that withstands dragging, water, and smudging." },
+    { title: "Sweat Resistant Reception Look", desc: "Create a long-lasting, drag-proof, sweat-resistant flawless look ideal for high-energy receptions." },
+    { title: "Ultra HD Glass Finish", desc: "The ultimate guide to the Ultra HD glass finish makeup look for the highest definition requirements." }
+  ];
 
-    const scrollToAgenda = () => {
-        const element = document.getElementById('agenda-section');
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+  const mentors = [
+    { name: "Jayita Das", style: "No Makeup Look with Water Proof", img: "/images/speaker_1.png" },
+    { name: "Debjani Dutta", style: "Drag Proof, Water Proof, Smudge Proof Makeup", img: "/images/speaker_2.png" },
+    { name: "Mouparna Adhikary", style: "Glass Skin Photo Finish Long Wear Makeup Look", img: "/images/speaker_5.png" },
+    { name: "Monalisa Mukharjee", style: "Ultra HD Glass Finishing Makeup", img: "/images/speaker_3.png" },
+    { name: "Chandrani Mukherjee", style: "Long Lasting, Drag-Proof, Sweat Resistant Flawless Reception Look", img: "/images/speaker_4.png" }
 
-    // Speakers static data as per image_5.png spec
-    const speakers = [
-        {
-            name: "Jayita Das",
-            role: "DEMO",
-            experience: "No makeup look with water proof",
-            image: "/images/speaker_1.png"
-        },
-        {
-            name: "Debjani Dutta",
-            role: "DEMO",
-            experience: "Drag proof, Water proof, Smudge broof makeup",
-            image: "/images/speaker_2.png"
-        },
-        {
-            name: "Monalisa Mukharjee",
-            role: "DEMO",
-            experience: "Ultra HD glass finishing makeup",
-            image: "/images/speaker_3.png"
-        },
-        {
-            name: "Chandrani Mukherjee",
-            role: "DEMO",
-            experience: "Long lasting, Drag-Proof, Sweat Resistant Flawless Reception Look",
-            image: "/images/speaker_4.png"
-        },
-        {
-            name: "Mouparna Adhikary",
-            role: "DEMO",
-            experience: "Glass skin photo finish long wear makeup look",
-            image: "/images/speaker_5.png"
-        }
-    ];
+  ];
 
-    // What you will learn static data as per spec
-    const courseHighlights = [
-        {
-            title: "Bridal Makeup",
-            desc: "Master flawless bridal looks",
-            icon: <FaMagic />
-        },
-        {
-            title: "HD & Airbrush",
-            desc: "Learn advanced techniques",
-            icon: <FaCrown />
-        },
-        {
-            title: "Celebrity Secrets",
-            desc: "Tips & tricks used by top artists",
-            icon: <FaStar />
-        },
-        {
-            title: "Client Management",
-            desc: "Build & retain high paying clients",
-            icon: <FaUserTie />
-        },
-        {
-            title: "Business Growth",
-            desc: "Scale your makeup business",
-            icon: <FaChartLine />
-        },
-        {
-            title: "Certificate",
-            desc: "Get certified & stand out",
-            icon: <FaCertificate />
-        }
-    ];
+  const SVGIcon = ({ path }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {path}
+    </svg>
+  );
 
-    // Testimonials static data
-    const testimonials = [
-        {
-            name: "Pooja Desai",
-            text: "This event completely changed my career. I learned so much and my confidence has grown to another level!",
-            avatar: "/images/speaker_riya.png"
-        },
-        {
-            name: "Muskan Ali",
-            text: "Amazing artists, amazing experience! Worth every penny. Highly recommended for all artists.",
-            avatar: "/images/speaker_neha.png"
-        },
-        {
-            name: "Simran Kaur",
-            text: "The best makeup event I have ever attended. Will join again for sure!",
-            avatar: "/images/speaker_sakshi.png"
-        }
-    ];
-
-    // Timeline data
-    const agendaTimeline = [
-        { time: "10:00 AM – 11:00 AM", desc: "Registration & Welcome" },
-        { time: "11:00 AM – 01:00 PM", desc: "Bridal Makeup Masterclass" },
-        { time: "01:00 PM – 02:00 PM", desc: "Lunch Break" },
-        { time: "02:00 PM – 04:00 PM", desc: "HD & Airbrush Demo" },
-        { time: "04:00 PM – 05:30 PM", desc: "Business Growth Session" },
-        { time: "05:30 PM – 06:00 PM", desc: "Q&A & Certificate Distribution" }
-    ];
-
-    return (
-        <div className="landing-wrapper">
-            {/* Hero Section */}
-            <section className="hero-section" id="home">
-                <div className="hero-image-wrap">
-                    <div className="hero-image-glow"></div>
-                    <img
-                        src="/images/mastery_hero.png"
-                        alt="IRI Apex Makeup Hero model"
-                        className="hero-image"
-                    />
-                    <div className="conclave-overlay-card">
-                        <div className="conclave-overlay-border-top"></div>
-                        <div className="conclave-overlay-inner">
-                            <span className="conclave-overlay-deco">✦</span>
-                            <span className="conclave-overlay-title">MAKEUP CONCLAVE 1.0</span>
-                            <span className="conclave-overlay-deco">✦</span>
-                        </div>
-                        <div className="conclave-overlay-border-bottom"></div>
-                        <div className="conclave-overlay-shimmer"></div>
-                    </div>
-                </div>
-                <div className="hero-features">
-                    <div className="hero-feature-item">
-                        <div className="hero-feature-icon-wrap">
-                            <FaCalendarAlt />
-                        </div>
-                        <div className="hero-feature-text">
-                            11 JULY 2026
-                            <span className="hero-feature-subtext">9 AM TO 7PM</span>
-                        </div>
-                    </div>
-
-                    <div className="hero-feature-item">
-                        <div className="hero-feature-icon-wrap">
-                            <FaMapMarkerAlt />
-                        </div>
-                        <div className="hero-feature-text">
-                            SILIGURI
-                            <span className="hero-feature-subtext">Montana Vista</span>
-                        </div>
-                    </div>
-
-                    <div className="hero-feature-item">
-                        <div className="hero-feature-icon-wrap">
-                            <FaTicketAlt />
-                        </div>
-                        <div className="hero-feature-text">
-                            LIMITED SEATS
-                            <span className="hero-feature-subtext">Book Your Seat Now</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="hero-buttons">
-                    <button
-                        className="hero-btn-primary"
-                        onClick={() => handleBookNow('Regular')}
-                    >
-                        BOOK NOW <FaArrowRight />
-                    </button>
-                    <button
-                        className="hero-btn-secondary"
-                        onClick={scrollToAgenda}
-                    >
-                        VIEW AGENDA
-                    </button>
-                </div>
-
-
-
-            </section>
-
-            {/* Partners Banner Section */}
-            <section className="partners-banner-section">
-                <img 
-                    src="/images/partners_banner.png" 
-                    alt="Partners and Contact" 
-                    className="partners-banner-img"
-                />
-            </section>
-
-            {/* Key Metrics Section */}
-
-
-            {/* Speakers Section */}
-            <section className="speakers-section" id="speakers">
-                <div className="section-header-wrap">
-                    <h2 className="section-title"><i>LEARN FROM INDUSTRY EXPERTS</i></h2>
-                </div>
-
-                <div className="speakers-grid">
-                    {speakers.map((s, idx) => (
-                        <div className="speaker-card" key={idx}>
-                            <div className="speaker-image-frame">
-                                <img src={s.image} alt={s.name} className="speaker-img" />
-                            </div>
-                            <h3 className="speaker-name">{s.name}</h3>
-                            <p className="speaker-role">{s.role}</p>
-                            <span className="speaker-exp-badge">{s.experience}</span>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* What You'll Learn Section */}
-            <section className="learn-section">
-                <div className="section-header-wrap">
-                    <h2 className="section-title">WHAT YOU'LL LEARN</h2>
-                </div>
-
-                <div className="learn-grid">
-                    {courseHighlights.map((ch, idx) => (
-                        <div className="learn-card" key={idx}>
-                            <div className="learn-icon-wrap">{ch.icon}</div>
-                            <h3 className="learn-title">{ch.title}</h3>
-                            <p className="learn-desc">{ch.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* Entry Tickets Section */}
-            <section className="tickets-section" id="agenda-section">
-                <div className="section-header-wrap">
-                    <h2 className="section-title">CHOOSE YOUR ENTRY PASS</h2>
-                </div>
-
-                <div className="tickets-grid">
-                    {/* Early Bird Ticket Card */}
-
-
-                    {/* Regular Ticket Card */}
-                    <div className="ticket-card premium-pink">
-                        <div className="ticket-badge-glow"></div>
-                        <div className="ticket-header">
-                            <span className="ticket-badge">STANDARD ENTRY</span>
-                            <h3 className="ticket-name">ENTRY FEES</h3>
-                            <p className="ticket-subtitle">General Admission</p>
-                        </div>
-                        <div className="ticket-price-wrap">
-                            <span className="currency">₹</span>
-                            <span className="price">3000</span>
-                        </div>
-                        <div className="ticket-details-list">
-                            <div className="ticket-detail-item">
-                                <FaCalendarAlt className="ticket-detail-icon" />
-                                <span>11 July 2026, Saturday</span>
-                            </div>
-                            <div className="ticket-detail-item">
-                                <FaClock className="ticket-detail-icon" />
-                                <span>09:00 AM – 07:00 PM</span>
-                            </div>
-                            <div className="ticket-detail-item">
-                                <FaMapMarkerAlt className="ticket-detail-icon" />
-                                <span>Montana Vista, Siliguri</span>
-                            </div>
-                        </div>
-                        <ul className="ticket-benefits">
-                            <li><FaStar className="benefit-star" /> Full Masterclass Access</li>
-                            <li><FaStar className="benefit-star" /> Live Q&A & Certification</li>
-                            <li><FaStar className="benefit-star" /> Standard seating area</li>
-                            <li className="disabled"><FaStar className="benefit-star" /> No Goodie Bag included</li>
-                        </ul>
-                        <button
-                            className="ticket-book-btn pink-btn"
-                            onClick={() => handleBookNow('Regular')}
-                        >
-                            BOOK NOW
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            {/* Event Agenda Timeline Section */}
-            <section className="agenda-section-wrap" id="agenda">
-                <div className="section-header-wrap">
-                    <h2 className="section-title">EVENT AGENDA</h2>
-                </div>
-
-                <div className="agenda-container-new">
-                    <div className="agenda-timeline-new">
-                        {agendaTimeline.map((item, idx) => (
-                            <div className="agenda-item-new" key={idx}>
-                                <div className="agenda-dot-new"></div>
-                                <div className="agenda-time-new">{item.time}</div>
-                                <div className="agenda-content-new">{item.desc}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Testimonials section */}
-
-
-            <section className="metrics-section" id="event">
-                <div className="metrics-container">
-                    <div className="metric-col">
-                        <div className="metric-icon-wrap"><FaUsers /></div>
-                        <span className="metric-number">5000+</span>
-                        <span className="metric-label">Artists Trained</span>
-                    </div>
-
-                    <div className="metric-col">
-                        <div className="metric-icon-wrap"><FaGlobe /></div>
-                        <span className="metric-number">50+</span>
-                        <span className="metric-label">Cities Reached</span>
-                    </div>
-
-                    <div className="metric-col">
-                        <div className="metric-icon-wrap"><FaTrophy /></div>
-                        <span className="metric-number">20+</span>
-                        <span className="metric-label">Industry Experts</span>
-                    </div>
-
-                    <div className="metric-col">
-                        <div className="metric-icon-wrap"><FaShieldAlt /></div>
-                        <span className="metric-number">4.9/5</span>
-                        <span className="metric-label">Average Rating</span>
-                    </div>
-                </div>
-            </section>
-
-            {/* Final Call to Action */}
-            <section className="cta-section" id="contact">
-                <div className="terms-container">
-                    <h2 className="section-title" style={{ width: '100%', justifyContent: 'center', marginBottom: '30px' }}>
-                        TERMS & CONDITIONS
-                    </h2>
-                    <ul className="terms-list">
-                        <li><strong>Ticket Policy:</strong> All ticket sales are final. No refunds, cancellations, or transfers are permitted under any circumstances.</li>
-                        <li><strong>Entry Requirements:</strong> A valid government-issued ID and the original booking confirmation email must be presented at the venue for entry.</li>
-                        <li><strong>Right of Admission:</strong> Management reserves the right of admission and may remove any attendee violating event rules or causing disruption.</li>
-                        <li><strong>Photography/Videography:</strong> Recording the masterclass or using professional cameras is strictly prohibited unless authorized by the organizers.</li>
-                        <li><strong>Timings:</strong> Please arrive at the venue at least 30 minutes prior to the scheduled start time to ensure smooth registration.</li>
-                        <li><strong>Liability:</strong> The organizers are not responsible for any loss, theft, or damage to personal belongings during the event.</li>
-                    </ul>
-                </div>
-            </section>
+  return (
+    <div className="landing-container">
+      {/* Hero Section */}
+      <section className="premium-hero">
+        <div className='hero_img'>
+          <img src="/images/mastery_hero2.jpeg" alt="" />
         </div>
-    );
+        <div className="hero-overlay"></div>
+
+        <div className='hero_content'>
+          <div className="hero-main-content">
+            <div className="hero-text-column">
+              <span className="premium-badge">IRI APEX PRESENTS</span>
+              <h1 className="editorial-title">
+                <span className="title-makeup">Makeup</span>
+                <span className="title-conclave">CONCLAVE <span className="title-version">1.0</span></span>
+              </h1>
+            </div>
+          </div>
+          <p className="premium-subtitle">
+            One Day. 5 Mentors. 5 Looks. Experience the ultimate beauty masterclass designed for professionals.
+          </p>
+
+          <div className="premium-details-dock">
+            <div className="dock-item">
+              <span className="dock-label">
+                <SVGIcon path={<path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />} />
+                Date
+              </span>
+              <span className="dock-value">11 July 2026</span>
+            </div>
+            <div className="dock-divider"></div>
+            <div className="dock-item">
+              <span className="dock-label">
+                <SVGIcon path={<><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></>} />
+                Time
+              </span>
+              <span className="dock-value">9:00 AM - 7:00 PM</span>
+            </div>
+            <div className="dock-divider"></div>
+            <div className="dock-item">
+              <span className="dock-label">
+                <SVGIcon path={<><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></>} />
+                Venue
+              </span>
+              <span className="dock-value">Montana Vista, Siliguri</span>
+            </div>
+          </div>
+
+
+          <div className="premium-ctas">
+            <a href="#" onClick={handleBookNow} className="btn-glow">Book Your Seat</a>
+          </div>
+
+          <div className="hero-partners-strip">
+
+            <div className="strip-item">
+              <span className="strip-label">Organised & Hosted by</span>
+              <div className="strip-content">
+                <img src="/images/iri_logo.png" alt="Marketing Partner" className="strip-logo" />
+              </div>
+            </div>
+
+            <div className="strip-divider"></div>
+
+            <div className="strip-item">
+              <span className="strip-label">Strategic Partner</span>
+              <div className="strip-content">
+                <img src="/images/logo1.png" alt="Marketing Partner" className="strip-logo" />
+              </div>
+            </div>
+
+            <div className="strip-divider"></div>
+
+            <div className="strip-item">
+              <span className="strip-label">Marketing PARTNER </span>
+              <div className="strip-content">
+                <img src="/images/logo3.webp" alt="Digital Marketing Partner" className="strip-logo" />
+              </div>
+            </div>
+
+            <div className="strip-divider"></div>
+
+            <div className="strip-item">
+              <span className="strip-label">TECHNICAL PARTNER</span>
+              <div className="strip-content">
+                <img src="/images/logo3.png" alt="Technology Partner" className="strip-logo" />
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+
+      </section>
+
+      {/* Topics Section */}
+      <section id="topics" className="topics-section">
+        <h2 className="section-title">What You'll Learn</h2>
+        <div className="topics-grid">
+          {topics.map((topic, index) => (
+            <div key={index} className="topic-card">
+              <div className="topic-icon">✦</div>
+              <h3>{topic.title}</h3>
+              <p style={{ marginTop: '1rem', color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.5' }}>
+                {topic.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Perks Section */}
+      <section className="perks-section">
+        <div className="perks-container">
+          <h2 className="section-title">What's Included</h2>
+          <div className="perks-list">
+            <div className="perk-item">
+              <div className="perk-icon">📱</div>
+              <div className="perk-content">
+                <h4>Digital Marketing Knowledge</h4>
+                <p>Social Media Handling strategies & Free Book included.</p>
+              </div>
+            </div>
+            <div className="perk-item">
+              <div className="perk-icon">🍽️</div>
+              <div className="perk-content">
+                <h4>Complimentary Meals</h4>
+                <p>Breakfast, Lunch, Evening Tea, Coffee & Snacks provided.</p>
+              </div>
+            </div>
+            <div className="perk-item">
+              <div className="perk-icon">📸</div>
+              <div className="perk-content">
+                <h4>5 Star Photo Session</h4>
+                <p>Professional photo session at the luxurious 5-star property.</p>
+              </div>
+            </div>
+
+            <div className="perk-item">
+              <div className="perk-icon">🎁</div>
+              <div className="perk-content">
+                <h4>Surprise Goodie Bag</h4>
+                <p>Exclusive for the first 50 participants to register.</p>
+              </div>
+            </div>
+            <div className="perk-item">
+              <div className="perk-icon">🌟</div>
+              <div className="perk-content">
+                <h4>Special Guests</h4>
+                <p>Surprise guest appearances to be revealed soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="premium-ctas"><a href="#" onClick={handleBookNow} className="btn-glow">Book Now</a></div>
+      </section>
+
+      {/* Mentors Section */}
+      <section className="mentors-section">
+        <h2 className="section-title">Learn from the Best</h2>
+        <div className="mentors-grid">
+          {mentors.map((mentor, index) => (
+            <div key={index} className="premium-mentor-card">
+              <div className="mentor-avatar-wrapper">
+                <div className="mentor-avatar-ring"></div>
+                <img src={mentor.img} alt={mentor.name} className="mentor-avatar" />
+              </div>
+              <div className="mentor-glass-panel">
+                <h3 className="mentor-name">{mentor.name}</h3>
+                <div className="mentor-badge">DEMO</div>
+                <div className="mentor-divider"></div>
+                <p className="mentor-topic">{mentor.style}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="booking" className="pricing-section">
+        <div className="pricing-card">
+          <h2 className="section-title" style={{ fontSize: '2rem', marginBottom: '1rem' }}>Entry Pass</h2>
+          <div className="price">
+            <span className="currency">₹</span>3000
+          </div>
+          <p style={{ color: 'var(--text-muted)' }}>Full Day Masterclass Access</p>
+
+          <ul className="pricing-features">
+            <li><span>✓</span> Access to all 5 mentor sessions</li>
+            <li><span>✓</span> All meals and refreshments included</li>
+            <li><span>✓</span> 5-Star Photo Session access</li>
+            <li><span>✓</span> ISO Certified Certificate</li>
+          </ul>
+
+          <a href="#" onClick={handleBookNow} className="btn-glow" style={{ width: '100%', marginBottom: '1rem', textAlign: 'center' }}>Book Now</a>
+          <span className="advance-note">* Advance Booking Only ₹1000</span>
+        </div>
+      </section>
+
+      {/* Event Agenda Section */}
+      <section className="agenda-section">
+        <div className="agenda-layout">
+          {/* Left Column */}
+          <div className="agenda-text-column">
+            <span className="agenda-subtitle">MAKEUP CONCLAVE 1.0</span>
+            <h2 className="agenda-title">Event <span>Schedule</span></h2>
+            <p className="agenda-description">
+              Experience a full day of intensive masterclasses designed to elevate your artistry. We have carefully curated each session to ensure you receive the highest quality of education and demonstrations.
+            </p>
+            <div className="agenda-quote">
+              "Your growth as an artist is our priority. Get ready to transform your skills with industry-leading techniques."
+            </div>
+          </div>
+
+          {/* Right Column (The Card) */}
+          <div className="agenda-card-column">
+            <div className="agenda-schedule-card">
+              {[
+                { time: "8:45 AM - 9:00 AM", title: "Registration & Welcome", letter: "1" },
+                { time: "9:00 AM - 9:30 AM", title: "Guest Felicitation", letter: "2" },
+                { time: "9:30 AM - 01:00 PM", title: "Makeup Classes", letter: "3" },
+                { time: "01:00 PM - 01:30 PM", title: "Networking & Lunch", letter: "4" },
+                { time: "01:30 PM - 06:00 PM", title: "Makeup Classes", letter: "5" },
+                { time: "06:00 PM - 06:30 PM", title: "Q&A & Certification", letter: "6" },
+                { time: "06:30 PM - 07:00 PM", title: "Selfie shoots", letter: "7" }
+              ].map((item,
+                index) => (
+                <div key={index} className="schedule-row">
+                  <div className="schedule-left">
+                    <span className="schedule-letter">{item.letter}</span>
+                    <span className="schedule-title">{item.title}</span>
+                  </div>
+                  <div className="schedule-right">
+                    <span className="schedule-time">{item.time}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* <div className="agenda-stats">
+          <div className="stat-card">
+            <div className="stat-icon-wrapper">
+              <SVGIcon path={<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></>} />
+            </div>
+            <h3 className="stat-number">5000+</h3>
+            <p className="stat-label">Artists Trained</p>
+          </div>
+
+          <div className="stat-divider"></div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper">
+              <SVGIcon path={<><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></>} />
+            </div>
+            <h3 className="stat-number">50+</h3>
+            <p className="stat-label">Cities Reached</p>
+          </div>
+
+          <div className="stat-divider"></div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper">
+              <SVGIcon path={<><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></>} />
+            </div>
+            <h3 className="stat-number">20+</h3>
+            <p className="stat-label">Industry Experts</p>
+          </div>
+
+          <div className="stat-divider"></div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper">
+              <SVGIcon path={<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></>} />
+            </div>
+            <h3 className="stat-number">4.9/5</h3>
+            <p className="stat-label">Average Rating</p>
+          </div>
+        </div> */}
+      </section>
+
+      {/* Terms & Conditions Section */}
+      <section className="terms-section">
+        <div className="terms-container-box">
+          <div className="terms-header-box">
+            <h2 className="terms-title-box">Terms & <span>Conditions</span></h2>
+          </div>
+
+          <div className="terms-list-box">
+            {[
+              { title: "Ticket Policy", desc: "All ticket sales are final. No refunds, cancellations, or transfers are permitted under any circumstances." },
+              { title: "Entry Requirements", desc: "A valid government-issued ID and the original booking confirmation email must be presented at the venue for entry." },
+              { title: "Right of Admission", desc: "Management reserves the right of admission and may remove any attendee violating event rules or causing disruption." },
+              { title: "Photography/Videography", desc: "Recording the masterclass or using professional cameras is strictly prohibited unless authorized by the organizers." },
+              { title: "Timings", desc: "Please arrive at the venue at least 30 minutes prior to the scheduled start time to ensure smooth registration." },
+              { title: "Liability", desc: "The organizers are not responsible for any loss, theft, or damage to personal belongings during the event." }
+            ].map((term, index) => (
+              <div key={index} className="term-list-item">
+                <div className="term-check-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div className="term-list-content">
+                  <span className="term-bold-title">{term.title}: </span>
+                  {term.desc}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky Footer */}
+      <div className="sticky-footer">
+        <div className="sticky-footer-content">
+          <span className="sticky-footer-text">DON'T MISS OUT!</span>
+          <a href="#" onClick={handleBookNow} className="sticky-footer-btn">BOOK NOW ₹ 3000</a>
+        </div>
+      </div>
+
+    </div>
+  );
 };
 
-export default IriLandingPage;
+export default IriLanding;

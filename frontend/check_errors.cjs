@@ -9,8 +9,8 @@ const puppeteer = require('puppeteer');
         page.on('pageerror', error => console.log('PAGE ERROR:', error.message));
         page.on('requestfailed', request => console.log('REQUEST FAILED:', request.url(), request.failure().errorText));
 
-        console.log('Navigating to http://localhost:5173...');
-        await page.goto('http://localhost:5173', { waitUntil: 'networkidle2' });
+        console.log('Navigating to http://localhost:3000...');
+        await page.goto('http://localhost:3000', { waitUntil: 'networkidle2' });
         
         console.log('Wait 2 seconds...');
         await new Promise(r => setTimeout(r, 2000));
