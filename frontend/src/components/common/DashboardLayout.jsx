@@ -129,7 +129,7 @@ const DashboardLayout = ({ children, role }) => {
                                 animate={{ opacity: 1 }}
                                 className="sidebar-logo-expanded"
                             >
-                                <img src="/iri-apex-logo.png" alt="IRI APEX" style={{ maxHeight: '50px', objectFit: 'contain' }} />
+                                <h4 className="m-0 fw-black text-dark" style={{ letterSpacing: '-0.5px' }}>Growth<span style={{ color: '#d946ef' }}>utsav</span></h4>
                             </motion.div>
                         )}
                     </Link>

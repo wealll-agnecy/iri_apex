@@ -14,6 +14,9 @@ export default defineConfig({
       }
     }
   },
+  esbuild: {
+    drop: ['console', 'debugger'],
+  },
   build: {
     rollupOptions: {
       output: {
@@ -26,9 +29,6 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 1000,
     cssCodeSplit: true,
-    minify: 'esbuild',
-    esbuild: {
-      drop: ['console', 'debugger'],
-    }
+    minify: 'esbuild'
   }
 })

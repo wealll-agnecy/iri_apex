@@ -1,8 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap");
-
 :root {
-  --primary-dark: #120817;
-  --secondary-dark: #1e0d26;
+  --primary-dark: #0a0312;
+  --secondary-dark: #12071a;
   --card-bg: rgba(255, 255, 255, 0.03);
   --gold-primary: #d4af37;
   --gold-light: #f3e5ab;
@@ -12,6 +10,14 @@
       #b38728,
       #fbf5b7,
       #aa771c);
+  --rose-gold-primary: #c5909b;
+  --rose-gold-light: #f2d1d9;
+  --rose-gold-gradient: linear-gradient(135deg,
+      #c5909b,
+      #f2d1d9,
+      #e5c1cd,
+      #8b5a64,
+      #c5909b);
   --text-main: #f0f0f0;
   --text-muted: #a0a0a0;
   --font-serif: "Playfair Display", serif;
@@ -26,7 +32,7 @@
 }
 
 body {
-  background-color: var(--primary-dark);
+  background: linear-gradient(135deg, #0d0511 0%, #1a0a1f 40%, #120817 100%);
   color: var(--text-main);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -56,14 +62,23 @@ a:hover {
 .landing-container {
   width: 100%;
   min-height: 100vh;
-  background-color: var(--primary-dark);
+  background-color: #0a0312 !important;
   background-image:
-    radial-gradient(circle at 15% 50%,
-      rgba(212, 175, 55, 0.05),
-      transparent 25%),
-    radial-gradient(circle at 85% 30%,
-      rgba(212, 175, 55, 0.05),
-      transparent 25%);
+    radial-gradient(ellipse at 10% 20%,
+      rgba(212, 175, 55, 0.15),
+      transparent 40%),
+    radial-gradient(ellipse at 85% 10%,
+      rgba(255, 15, 123, 0.12),
+      transparent 35%),
+    radial-gradient(ellipse at 50% 50%,
+      rgba(197, 144, 155, 0.08),
+      transparent 45%),
+    radial-gradient(ellipse at 80% 85%,
+      rgba(212, 175, 55, 0.12),
+      transparent 40%),
+    radial-gradient(ellipse at 15% 75%,
+      rgba(255, 15, 123, 0.10),
+      transparent 35%) !important;
 }
 
 /* Typography */
@@ -150,7 +165,7 @@ a:hover {
   position: relative;
   overflow: hidden;
   padding: 0 0 4rem 0;
-  background: #120817;
+  background: linear-gradient(180deg, #0a0312 0%, #140820 50%, #0a0312 100%) !important;
 }
 
 .hero-overlay {
@@ -160,9 +175,9 @@ a:hover {
   width: 100%;
   height: 80vh;
   background: linear-gradient(to top,
-      #120817 0%,
-      rgba(18, 8, 23, 0.4) 60%,
-      rgba(18, 8, 23, 0.1) 100%);
+      #0a0312 0%,
+      rgba(10, 3, 18, 0.6) 50%,
+      rgba(10, 3, 18, 0.1) 100%) !important;
   z-index: 1;
   pointer-events: none;
 }
@@ -453,7 +468,10 @@ a:hover {
 /* Topics Section */
 .topics-section {
   padding: 6rem 2rem;
-  background-color: var(--secondary-dark);
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.10), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 15, 123, 0.08), transparent 45%),
+    linear-gradient(160deg, #12071a 0%, #1e0f2a 30%, #251335 50%, #1e0f2a 70%, #12071a 100%) !important;
 }
 
 .topics-grid {
@@ -466,7 +484,7 @@ a:hover {
 
 .topic-card {
   background: var(--card-bg);
-  border: 1px solid rgba(255, 15, 123, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.2);
   border-radius: 15px;
   padding: 2.5rem 2rem;
   text-align: center;
@@ -482,15 +500,15 @@ a:hover {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(135deg, #ff0f7b, #d9006c);
+  background: var(--gold-gradient);
   transform: scaleX(0);
   transition: var(--transition-smooth);
 }
 
 .topic-card:hover {
   transform: translateY(-10px);
-  border-color: rgba(255, 15, 123, 0.4);
-  box-shadow: 0 10px 30px rgba(255, 15, 123, 0.15);
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
 }
 
 .topic-card:hover::before {
@@ -500,14 +518,14 @@ a:hover {
 .topic-icon {
   width: 60px;
   height: 60px;
-  background: rgba(255, 15, 123, 0.1);
+  background: rgba(212, 175, 55, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem;
   font-size: 1.5rem;
-  color: #ff0f7b;
+  color: var(--gold-primary);
 }
 
 .topic-card h3 {
@@ -520,7 +538,10 @@ a:hover {
 /* Perks Section */
 .perks-section {
   padding: 6rem 2rem;
-  background-color: var(--primary-dark);
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(255, 15, 123, 0.10), transparent 45%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 175, 55, 0.08), transparent 45%),
+    linear-gradient(180deg, #0a0312 0%, #180c24 40%, #0f0618 70%, #0a0312 100%) !important;
 }
 
 .perks-container {
@@ -530,46 +551,82 @@ a:hover {
 
 .perks-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-@media (max-width: 1100px) {
-  .perks-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .perks-list {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
 }
 
 .perk-item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 1.5rem;
   background: linear-gradient(145deg,
-      rgba(255, 15, 123, 0.08),
-      rgba(217, 0, 108, 0.02));
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.01));
   backdrop-filter: blur(10px);
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   border-radius: 12px;
-  border-left: 4px solid #ff0f7b;
-  border-top: 1px solid rgba(255, 15, 123, 0.1);
-  border-right: 1px solid rgba(255, 15, 123, 0.1);
-  border-bottom: 1px solid rgba(255, 15, 123, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
   transition: var(--transition-smooth);
+  flex: 1 1 380px;
+  max-width: 400px;
+  margin-top: 20px;
+}
+
+.perk-item:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.perk-item:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.perk-item:nth-child(3n) {
+  transform: rotate(-0.5deg);
 }
 
 .perk-item:hover {
-  transform: translateX(5px);
+  transform: translateY(-5px) scale(1.02) rotate(0deg) !important;
   background: linear-gradient(145deg,
-      rgba(255, 15, 123, 0.12),
-      rgba(217, 0, 108, 0.05));
-  box-shadow: 0 10px 20px rgba(255, 15, 123, 0.1);
+      rgba(212, 175, 55, 0.08),
+      rgba(212, 175, 55, 0.02));
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+/* Metal needle */
+.perk-item::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 12px;
+  background: linear-gradient(to right, #ccc, #888, #444);
+  z-index: 9;
+}
+
+/* 3D Pin Head */
+.perk-item::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 4px 4px, #ffe893, #d4af37 60%, #8a6f27);
+  border-radius: 50%;
+  box-shadow:
+    0 1px 0px rgba(0, 0, 0, 0.5),
+    0 8px 12px rgba(0, 0, 0, 0.6),
+    inset -1px -1px 3px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  transition: var(--transition-smooth);
 }
 
 .perk-icon {
@@ -593,7 +650,11 @@ a:hover {
 /* Mentors Section */
 .mentors-section {
   padding: 6rem 2rem;
-  background-color: var(--secondary-dark);
+  background:
+    radial-gradient(ellipse at 60% 10%, rgba(212, 175, 55, 0.12), transparent 40%),
+    radial-gradient(ellipse at 10% 60%, rgba(255, 15, 123, 0.10), transparent 45%),
+    radial-gradient(ellipse at 90% 90%, rgba(197, 144, 155, 0.08), transparent 40%),
+    linear-gradient(135deg, #12071a 0%, #1e0f2a 25%, #251335 50%, #1e0f2a 75%, #12071a 100%) !important;
 }
 
 .mentors-grid {
@@ -771,82 +832,366 @@ a:hover {
 
 /* Pricing Section */
 .pricing-section {
-  padding: 6rem 2rem;
-  background: linear-gradient(to bottom, var(--primary-dark), #000);
-}
-
-.pricing-card {
-  max-width: 500px;
-  margin: 0 auto;
-  background: linear-gradient(145deg,
-      rgba(255, 15, 123, 0.1),
-      rgba(217, 0, 108, 0.05));
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 15, 123, 0.3);
-  border-radius: 20px;
-  padding: 4rem 3rem;
-  text-align: center;
+  padding: 8rem 2rem;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.10), transparent 45%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 15, 123, 0.12), transparent 40%),
+    radial-gradient(ellipse at 80% 70%, rgba(197, 144, 155, 0.06), transparent 40%),
+    linear-gradient(170deg, #0a0312 0%, #1a0c26 30%, #20103a 50%, #15091e 75%, #06020a 100%) !important;
   position: relative;
-  overflow: visible !important;
-  box-shadow: 0 20px 50px rgba(255, 15, 123, 0.1);
 }
 
-.pricing-card::before {
-  content: "MAKEUP CONCLAVE 1.0";
+.pricing-card-wrapper {
+  max-width: 800px;
+  /* Wide horizontal layout */
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.card-badge {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: linear-gradient(135deg, #ff0f7b, #d9006c);
-  color: #ffffff;
-  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, #120817, #2c153b);
+  color: var(--rose-gold-light);
+  border: 1px solid var(--rose-gold-primary);
+  padding: 0.6rem 2.2rem;
   border-radius: 30px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6), 0 0 10px rgba(197, 144, 155, 0.3);
+  z-index: 10;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.pricing-card-wrapper:hover .card-badge {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8), 0 0 20px rgba(197, 144, 155, 0.5);
+  letter-spacing: 4px;
+}
+
+.pricing-card {
+  width: 100%;
+  background: rgba(18, 8, 23, 0.2);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  /* Border thickness */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(197, 144, 155, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.pricing-card-wrapper:hover .pricing-card {
+  transform: translateY(-8px);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(197, 144, 155, 0.2);
+}
+
+/* Rotating Gold Border Animation */
+.rotating-border {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg,
+      transparent,
+      var(--gold-primary) 15%,
+      transparent 30%,
+      transparent 50%,
+      var(--gold-primary) 65%,
+      transparent 80%,
+      transparent 100%);
+  animation: rotateBorder 4s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.pricing-card-inner {
+  position: relative;
+  z-index: 2;
+  background: #0a0312 !important;
+  border-radius: 22.5px;
+  /* 24px - 1.5px */
+  padding: 4rem 3.5rem;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Subtle background glow inside the card */
+.pricing-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22.5px;
+  background: radial-gradient(circle at 50% 30%, rgba(197, 144, 155, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.pricing-card-wrapper:hover .pricing-card-inner::after {
+  background: radial-gradient(circle at 50% 30%, rgba(197, 144, 155, 0.1) 0%, transparent 70%);
+}
+
+.ticket-main-col {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ticket-features-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .price {
-  font-size: 4.5rem;
+  font-size: 4rem;
   font-family: var(--font-serif);
-  color: var(--text-main);
-  margin: 1rem 0;
+  font-weight: 700;
+  background: var(--rose-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  letter-spacing: -1px;
 }
 
 .currency {
-  font-size: 2rem;
-  margin-top: 0.5rem;
-  color: #ff0f7b !important;
-  margin-top: 30px;
-  margin-right: 15px;
+  font-size: 1.8rem;
+  color: var(--rose-gold-primary) !important;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: initial;
+  margin-top: 12px;
+  margin-right: 6px;
+  font-weight: 400;
+}
+
+.pricing-divider {
+  width: 1px;
+  height: 220px;
+  border-left: 1px dashed rgba(197, 144, 155, 0.3);
+  border-top: none;
+  margin: 0 3rem;
+  position: relative;
+}
+
+.pricing-divider::before,
+.pricing-divider::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background-color: #0b050f;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.pricing-divider::before {
+  top: calc(-4rem - 8px);
+  /* matches top padding */
+  left: -8px;
+  border-bottom: 1.5px solid var(--rose-gold-primary);
+  border-right: none;
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.pricing-divider::after {
+  bottom: calc(-4rem - 8px);
+  /* matches bottom padding */
+  left: -8px;
+  border-top: 1.5px solid var(--rose-gold-primary);
+  border-left: none;
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.5);
 }
 
 .pricing-features {
   list-style: none;
-  margin: 2rem 0 3rem;
+  margin: 0;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .pricing-features li {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--text-muted);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 400;
 }
 
 .pricing-features li span {
-  color: #ff0f7b;
+  color: var(--rose-gold-light);
+  background: linear-gradient(135deg, rgba(197, 144, 155, 0.2), rgba(139, 90, 100, 0.1));
+  border: 1px solid rgba(197, 144, 155, 0.4);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pricing-card .btn-glow {
+  background: linear-gradient(135deg, #ff0f7b, #d9006c) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--gold-primary) !important;
+  padding: 1.1rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 750;
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  box-shadow: 0 5px 15px rgba(255, 15, 123, 0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pricing-card .btn-glow::after {
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 100%);
+}
+
+.pricing-card .btn-glow:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(255, 15, 123, 0.5);
+  background: linear-gradient(135deg, #ff0f7b, #d9006c) !important;
 }
 
 .advance-note {
   display: block;
-  margin-top: 0rem;
-  font-size: 0.9rem;
-  color: var(--gold-light);
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: rgb(255, 255, 255) !important;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .pricing-card-wrapper {
+    width: calc(100% - 24px);
+    max-width: 360px;
+  }
+
+  .landing-container .pricing-card {
+    padding: 0 !important;
+    border: none !important;
+    background: rgba(18, 8, 23, 0.75) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5) !important;
+    overflow: hidden !important;
+  }
+
+  .rotating-border {
+    display: none !important;
+  }
+
+  .pricing-card-inner {
+    flex-direction: column;
+    padding: 2.2rem 1.2rem 1.8rem;
+    gap: 0;
+    border-radius: 24px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .pricing-card-inner .section-title {
+    font-size: 1.35rem !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  .price {
+    font-size: 2.8rem;
+  }
+
+  .currency {
+    font-size: 1.3rem;
+    margin-top: 6px;
+  }
+
+  .ticket-main-col p {
+    font-size: 0.8rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .pricing-card .btn-glow {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .ticket-main-col,
+  .ticket-features-col {
+    width: 100%;
+  }
+
+  .pricing-divider {
+    width: 100%;
+    height: 1px;
+    border-top: 1px dashed rgba(197, 144, 155, 0.3);
+    border-left: none;
+    margin: 1.2rem 0;
+  }
+
+  .pricing-divider::before,
+  .pricing-divider::after {
+    display: none;
+  }
+
+  .pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .pricing-features li {
+    font-size: 0.85rem;
+    align-items: center;
+    gap: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .pricing-features li span {
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
 }
 
 /* Unique Floating Glass Footer */
@@ -903,6 +1248,11 @@ a:hover {
   height: 60px;
   background: rgba(255, 255, 255, 0.15);
 }
+
+.venue-details .section-title::after {
+  display: none;
+}
+
 
 @media (max-width: 1024px) {
   .hero-partners-strip {
@@ -982,7 +1332,10 @@ a:hover {
 /* Event Agenda Section */
 .agenda-section {
   padding: 6rem 2rem;
-  background-color: var(--secondary-dark);
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(255, 15, 123, 0.10), transparent 40%),
+    radial-gradient(ellipse at 30% 70%, rgba(212, 175, 55, 0.10), transparent 45%),
+    linear-gradient(145deg, #12071a 0%, #1e0f2a 30%, #251335 50%, #1a0c24 80%, #0a0312 100%) !important;
   position: relative;
   overflow: hidden;
 }
@@ -1309,7 +1662,10 @@ a:hover {
 /* Terms & Conditions Section */
 .terms-section {
   padding: 5rem 2rem;
-  background-color: var(--primary-dark);
+  background:
+    radial-gradient(ellipse at 40% 40%, rgba(255, 15, 123, 0.08), transparent 45%),
+    radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.06), transparent 40%),
+    linear-gradient(160deg, #0a0312 0%, #180c24 30%, #1e1030 50%, #140920 80%, #0a0312 100%) !important;
   position: relative;
   overflow: hidden;
 }
@@ -1443,7 +1799,7 @@ a:hover {
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: #050208;
+  background: linear-gradient(90deg, #06020a 0%, #120820 50%, #06020a 100%) !important;
   border-top: 2px solid rgba(255, 15, 123, 0.4);
   z-index: 1000;
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
@@ -1545,7 +1901,7 @@ main span:not(.badge):not(.icon-wrapper) {
 
   .premium-hero {
     padding: 0 0 2rem 0;
-    background: #120817 !important;
+    background: #0a0312 !important;
     min-height: auto;
     display: block !important;
     position: relative;
@@ -1570,7 +1926,7 @@ main span:not(.badge):not(.icon-wrapper) {
     height: 50% !important;
     bottom: auto !important;
     top: 0 !important;
-    background: linear-gradient(to top, #120817 0%, rgba(18, 8, 23, 0.4) 60%, rgba(18, 8, 23, 0.1) 100%) !important;
+    background: linear-gradient(to top, #0a0312 0%, rgba(10, 3, 18, 0.6) 50%, rgba(10, 3, 18, 0.1) 100%) !important;
   }
 
   .hero_content {
@@ -1740,8 +2096,8 @@ main span:not(.badge):not(.icon-wrapper) {
 /* global.css adds !important tags and overriding variables which breaks this specific page's design. */
 
 .landing-container {
-  --primary-dark: #120817 !important;
-  --secondary-dark: #1e0d26 !important;
+  --primary-dark: #0a0312 !important;
+  --secondary-dark: #12071a !important;
   --card-bg: rgba(255, 255, 255, 0.03) !important;
   --gold-primary: #d4af37 !important;
   --gold-light: #f3e5ab !important;
@@ -1751,7 +2107,13 @@ main span:not(.badge):not(.icon-wrapper) {
   --font-serif: "Playfair Display", serif !important;
   --font-sans: "Inter", sans-serif !important;
 
-  background-color: var(--primary-dark) !important;
+  background-color: #0a0312 !important;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(212, 175, 55, 0.15), transparent 40%),
+    radial-gradient(ellipse at 85% 10%, rgba(255, 15, 123, 0.12), transparent 35%),
+    radial-gradient(ellipse at 50% 50%, rgba(197, 144, 155, 0.08), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(212, 175, 55, 0.12), transparent 40%),
+    radial-gradient(ellipse at 15% 75%, rgba(255, 15, 123, 0.10), transparent 35%) !important;
   color: var(--text-main) !important;
 }
 
@@ -1773,7 +2135,7 @@ main span:not(.badge):not(.icon-wrapper) {
   font-size: 3rem !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  margin-bottom: 3rem !important;
+  margin-bottom: 0 !important;
 }
 
 .landing-container .title-makeup {
@@ -1913,5 +2275,156 @@ main span:not(.badge):not(.icon-wrapper) {
 
   .premium-mentor-card:nth-child(even) {
     transform: translateY(0px);
+  }
+}
+
+/* Venue Section CSS */
+.venue-section {
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.venue-container {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(255, 15, 123, 0.05), rgba(217, 0, 108, 0.02));
+  border: 1px solid rgba(255, 15, 123, 0.15);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.venue-slideshow {
+  flex: 1.2;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  aspect-ratio: 16/10;
+}
+
+.venue-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out, transform 5s ease;
+  transform: scale(1.05);
+}
+
+.venue-image.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.slideshow-dots {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.8rem;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.slideshow-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slideshow-dots .dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.slideshow-dots .dot.active {
+  background: #ff0f7b;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px #ff0f7b;
+}
+
+.venue-details {
+  flex: 1;
+}
+
+.venue-name {
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.venue-address {
+  color: #ff0f7b;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.venue-description {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.venue-features {
+  list-style: none;
+  padding: 0;
+}
+
+.venue-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e0e0e0;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.venue-features li span {
+  color: #ff0f7b;
+}
+
+@media (max-width: 968px) {
+  .venue-container {
+    flex-direction: column;
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .venue-slideshow {
+    width: 100%;
+  }
+
+  .venue-name {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .venue-container {
+    padding: 1rem 1rem 2rem !important;
+    gap: 1.5rem !important;
+  }
+
+  .venue-slideshow {
+    aspect-ratio: 16/11 !important;
+    border-radius: 12px !important;
   }
 }

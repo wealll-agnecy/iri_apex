@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './IriLandingPage.css';
 
@@ -9,6 +9,21 @@ const IriLanding = () => {
     e.preventDefault();
     navigate('/iri-booking', { state: { plan: 'Regular' } });
   };
+
+  const venueImages = [
+    "/images/venue1.jpg",
+    "/images/venue2.jpg",
+    "/images/venue3.jpg"
+  ];
+  const [currentVenueImg, setCurrentVenueImg] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentVenueImg((prev) => (prev + 1) % venueImages.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   const topics = [
     { title: "Waterproof No Makeup Look", desc: "Master the art of the 'no makeup' look using local products, perfectly waterproofed for any occasion." },
     { title: "Glass Skin Photo Finish", desc: "Achieve the coveted long-wear glass skin effect that looks flawless both in person and on camera." },
@@ -38,7 +53,7 @@ const IriLanding = () => {
       {/* Hero Section */}
       <section className="premium-hero">
         <div className='hero_img'>
-          <img src="/images/mastery_hero2.jpeg" alt="" />
+          <img src="/images/mastery_hero2.jpeg" alt="Makeup Conclave" fetchpriority="high" decoding="async" />
         </div>
         <div className="hero-overlay"></div>
 
@@ -92,7 +107,7 @@ const IriLanding = () => {
             <div className="strip-item">
               <span className="strip-label">Organised & Hosted by</span>
               <div className="strip-content">
-                <img src="/images/iri_logo.png" alt="Marketing Partner" className="strip-logo" />
+                <img src="/images/iri_logo.png" alt="Marketing Partner" className="strip-logo" loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -101,7 +116,7 @@ const IriLanding = () => {
             <div className="strip-item">
               <span className="strip-label">Strategic Partner</span>
               <div className="strip-content">
-                <img src="/images/logo1.png" alt="Marketing Partner" className="strip-logo" />
+                <img src="/images/logo1.png" alt="Marketing Partner" className="strip-logo" loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -110,7 +125,7 @@ const IriLanding = () => {
             <div className="strip-item">
               <span className="strip-label">Marketing PARTNER </span>
               <div className="strip-content">
-                <img src="/images/logo3.webp" alt="Digital Marketing Partner" className="strip-logo" />
+                <img src="/images/logo3.webp" alt="Digital Marketing Partner" className="strip-logo" loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -119,7 +134,7 @@ const IriLanding = () => {
             <div className="strip-item">
               <span className="strip-label">TECHNICAL PARTNER</span>
               <div className="strip-content">
-                <img src="/images/logo3.png" alt="Technology Partner" className="strip-logo" />
+                <img src="/images/logo3.png" alt="Technology Partner" className="strip-logo" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -199,7 +214,7 @@ const IriLanding = () => {
             <div key={index} className="premium-mentor-card">
               <div className="mentor-avatar-wrapper">
                 <div className="mentor-avatar-ring"></div>
-                <img src={mentor.img} alt={mentor.name} className="mentor-avatar" />
+                <img src={mentor.img} alt={mentor.name} className="mentor-avatar" loading="lazy" decoding="async" />
               </div>
               <div className="mentor-glass-panel">
                 <h3 className="mentor-name">{mentor.name}</h3>
@@ -214,22 +229,71 @@ const IriLanding = () => {
 
       {/* Pricing Section */}
       <section id="booking" className="pricing-section">
-        <div className="pricing-card">
-          <h2 className="section-title" style={{ fontSize: '2rem', marginBottom: '1rem' }}>Entry Pass</h2>
-          <div className="price">
-            <span className="currency">₹</span>3000
+        <div className="pricing-card-wrapper">
+          <div className="card-badge">VIP ENTRY PASS</div>
+          <div className="pricing-card">
+            <div className="rotating-border"></div>
+            <div className="pricing-card-inner">
+              <div className="ticket-main-col">
+                <h2 className="section-title" style={{ fontSize: '1.8rem', marginBottom: '0.8rem' }}>Entry Pass</h2>
+                <div className="price">
+                  <span className="currency">₹</span>3000
+                </div>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Full Day Masterclass Access</p>
+                <a href="#" onClick={handleBookNow} className="btn-glow" style={{ width: '100%', maxWidth: '280px', marginBottom: '1rem', textAlign: 'center' }}>Book Now</a>
+                <span className="advance-note">* Advance Booking Only ₹1000</span>
+              </div>
+
+              <div className="pricing-divider"></div>
+
+              <div className="ticket-features-col">
+                <ul className="pricing-features">
+                  <li><span>✓</span> Access to all 5 mentor sessions</li>
+                  <li><span>✓</span> All meals and refreshments included</li>
+                  <li><span>✓</span> 5-Star Photo Session access</li>
+                  <li><span>✓</span> ISO Certified Certificate</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <p style={{ color: 'var(--text-muted)' }}>Full Day Masterclass Access</p>
+        </div>
+      </section>
 
-          <ul className="pricing-features">
-            <li><span>✓</span> Access to all 5 mentor sessions</li>
-            <li><span>✓</span> All meals and refreshments included</li>
-            <li><span>✓</span> 5-Star Photo Session access</li>
-            <li><span>✓</span> ISO Certified Certificate</li>
-          </ul>
-
-          <a href="#" onClick={handleBookNow} className="btn-glow" style={{ width: '100%', marginBottom: '1rem', textAlign: 'center' }}>Book Now</a>
-          <span className="advance-note">* Advance Booking Only ₹1000</span>
+      {/* Venue Section */}
+      <section className="venue-section">
+        <div className="venue-container">
+          <div className="venue-slideshow">
+            {venueImages.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`Venue Slide ${idx + 1}`}
+                className={`venue-image ${idx === currentVenueImg ? 'active' : ''}`}
+              />
+            ))}
+            <div className="slideshow-dots">
+              {venueImages.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`dot ${idx === currentVenueImg ? 'active' : ''}`}
+                  onClick={() => setCurrentVenueImg(idx)}
+                ></span>
+              ))}
+            </div>
+          </div>
+          <div className="venue-details">
+            <h3 className="venue-name">Montana Vista</h3>
+            <p className="venue-address">Siliguri, West Bengal</p>
+            <p className="venue-description">
+              Experience the masterclass in the luxurious and elegant ambiance of Montana Vista. A perfect setting for learning, networking, and creating stunning looks.
+            </p>
+            <ul className="venue-features">
+              <li><span>✦</span> Premium 5-Star Property</li>
+              <li><span>✦</span> Spacious & Air-Conditioned Hall</li>
+              <li><span>✦</span> Excellent Lighting for Photography</li>
+              <li><span>✦</span> Gourmet Dining Experience</li>
+            </ul>
+          </div>
         </div>
       </section>
 

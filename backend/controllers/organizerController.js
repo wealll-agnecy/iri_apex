@@ -190,6 +190,14 @@ exports.deleteAddon = async (req, res) => {
             return res.status(403).json({ success: false, message: 'Not authorized' });
         }
 
+        const addonExists = organizer.operationalAddons?.some(
+            a => a.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (!addonExists) {
+            return res.status(404).json({ success: false, message: 'Addon not found' });
+        }
+
         organizer.operationalAddons = organizer.operationalAddons?.filter(
             a => a.name.toLowerCase() !== name.toLowerCase()
         ) || [];

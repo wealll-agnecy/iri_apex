@@ -40,13 +40,40 @@ const AdminDashboard = () => {
     const [selectedEventToEdit, setSelectedEventToEdit] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const [expensesList, setExpensesList] = useState([]);
+    const [expenseForm, setExpenseForm] = useState({ title: '', amount: '', category: 'Other' });
+    const [expenseSubmitting, setExpenseSubmitting] = useState(false);
+
     const fetchDashboardData = async () => {
         try {
-            const [adminStatsRes, eventsRes] = await Promise.all([adminApi.getAdminStats(), eventApi.getEvents()]);
+            const [adminStatsRes, eventsRes, expensesRes] = await Promise.all([adminApi.getAdminStats(), eventApi.getEvents(), adminApi.getExpenses().catch(() => ({ data: { data: [] } }))]);
             const adminData = adminStatsRes.data.data;
             setEvents(eventsRes.data?.data || []);
+            setExpensesList(expensesRes.data?.data || []);
             setLiveStats({ revenue: adminData.totalRevenue || 0, totalOrganizers: adminData.totalOrganizers || 0, totalStaff: adminData.totalStaff || 0, totalEvents: adminData.totalEvents || 0, ticketsSold: adminData.totalTicketsSold || 0, profit: adminData.totalProfit || 0, totalEnquiries: adminData.totalEnquiries || 0, activities: adminData.activities || [] });
         } catch (err) { console.error('Critical Console Sync Failure:', err); } finally { setLoading(false); }
+    };
+
+    const handleAddExpense = async () => {
+        if (!expenseForm.title || !expenseForm.amount) return toast.error('Description and Amount are required');
+        setExpenseSubmitting(true);
+        try {
+            const res = await adminApi.addExpense({ title: expenseForm.title, amount: Number(expenseForm.amount), category: expenseForm.category });
+            setExpensesList([res.data.data, ...expensesList]);
+            setExpenseForm({ title: '', amount: '', category: 'Other' });
+            toast.success('Expense recorded successfully');
+            fetchDashboardData(); // Refresh stats
+        } catch (err) { toast.error(err.response?.data?.message || 'Error saving expense'); }
+        finally { setExpenseSubmitting(false); }
+    };
+
+    const handleDeleteExpense = async (id) => {
+        try {
+            await adminApi.deleteExpense(id);
+            setExpensesList(expensesList.filter(e => e._id !== id));
+            toast.success('Expense deleted');
+            fetchDashboardData(); // Refresh stats
+        } catch (err) { toast.error('Error deleting expense'); }
     };
     useEffect(() => { fetchDashboardData(); }, []);
 
@@ -167,26 +194,33 @@ const AdminDashboard = () => {
                                     <h5 style={P.sectionTitle}>Add Expenses</h5>
                                     <span style={P.tag}>Finance</span>
                                 </div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: '14px', background: '#fafafa', border: '1.5px solid #f1f5f9', marginBottom: '14px' }}>
-                                    <div>
-                                        <div style={{ fontWeight: 700, color: '#1e1b2e', fontSize: '0.88rem' }}>Foods</div>
-                                        <div style={{ fontSize: '0.72rem', color: '#9ca3af' }}>Other</div>
-                                    </div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                        <span style={{ fontWeight: 800, color: '#ef4444', fontSize: '0.95rem' }}>₹5,000</span>
-                                        <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'linear-gradient(135deg,#d946ef,#8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                                            <FaTrash color="#fff" size={10} />
+                                <div style={{ maxHeight: '200px', overflowY: 'auto', marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                    {expensesList.length > 0 ? expensesList.map((expense) => (
+                                        <div key={expense._id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: '14px', background: '#fafafa', border: '1.5px solid #f1f5f9' }}>
+                                            <div>
+                                                <div style={{ fontWeight: 700, color: '#1e1b2e', fontSize: '0.88rem' }}>{expense.title}</div>
+                                                <div style={{ fontSize: '0.72rem', color: '#9ca3af' }}>{expense.category}</div>
+                                            </div>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                                <span style={{ fontWeight: 800, color: '#ef4444', fontSize: '0.95rem' }}>₹{expense.amount.toLocaleString()}</span>
+                                                <div onClick={() => handleDeleteExpense(expense._id)} style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'linear-gradient(135deg,#d946ef,#8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                                                    <FaTrash color="#fff" size={10} />
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
+                                    )) : <div style={{ textAlign: 'center', color: '#9ca3af', fontSize: '0.85rem', padding: '10px 0' }}>No expenses recorded</div>}
                                 </div>
                                 <div className="expense-form-container" style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-                                    <input type="text" placeholder="Description" style={{ flex: 2, minWidth: '100px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }} />
-                                    <input type="number" placeholder="Amount" style={{ flex: 1, minWidth: '80px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }} />
-                                    <select style={{ flex: 1, minWidth: '80px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }}>
-                                        <option>Other</option>
-                                        <option>Foods</option>
+                                    <input value={expenseForm.title} onChange={e => setExpenseForm({...expenseForm, title: e.target.value})} type="text" placeholder="Description" style={{ flex: 2, minWidth: '100px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }} />
+                                    <input value={expenseForm.amount} onChange={e => setExpenseForm({...expenseForm, amount: e.target.value})} type="number" placeholder="Amount" style={{ flex: 1, minWidth: '80px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }} />
+                                    <select value={expenseForm.category} onChange={e => setExpenseForm({...expenseForm, category: e.target.value})} style={{ flex: 1, minWidth: '80px', padding: '10px 14px', border: '1.5px solid #ede8f4', borderRadius: '12px', background: '#f8f7fc', fontSize: '0.82rem', outline: 'none' }}>
+                                        <option value="Other">Other</option>
+                                        <option value="Foods">Foods</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Venue">Venue</option>
+                                        <option value="Staff">Staff</option>
                                     </select>
-                                    <button style={{ background: 'linear-gradient(135deg,#d946ef,#8b5cf6)', border: 'none', borderRadius: '12px', color: '#fff', fontWeight: 700, fontSize: '0.78rem', padding: '10px 20px', cursor: 'pointer', whiteSpace: 'nowrap' }}>ADD</button>
+                                    <button onClick={handleAddExpense} disabled={expenseSubmitting} style={{ background: 'linear-gradient(135deg,#d946ef,#8b5cf6)', border: 'none', borderRadius: '12px', color: '#fff', fontWeight: 700, fontSize: '0.78rem', padding: '10px 20px', cursor: expenseSubmitting ? 'not-allowed' : 'pointer', opacity: expenseSubmitting ? 0.7 : 1, whiteSpace: 'nowrap' }}>{expenseSubmitting ? 'ADDING...' : 'ADD'}</button>
                                 </div>
 
                             </div>

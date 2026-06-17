@@ -55,8 +55,8 @@ const OrganizerNavbar = ({ onToggleSidebar, role }) => {
                 >
                     <FaBars size={22} color="#000" />
                 </button>
-                <div className="logo-container text-decoration-none">
-                    <img src="/iri-apex-logo.png" alt="IRI APEX" style={{ height: '40px', objectFit: 'contain' }} />
+                <div className="logo-container text-decoration-none d-flex align-items-center">
+                    <h5 className="m-0 fw-black text-dark" style={{ letterSpacing: '-0.5px' }}>Growth<span style={{ color: '#d946ef' }}>utsav</span></h5>
                 </div>
             </div>
             

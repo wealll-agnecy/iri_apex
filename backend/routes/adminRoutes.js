@@ -11,6 +11,11 @@ const {
 const { 
     getAdminStats
 } = require('../controllers/adminDashboardController');
+const {
+    getExpenses,
+    addExpense,
+    deleteExpense
+} = require('../controllers/expenseController');
 
 const { 
     getOrganizersWithStats, 
@@ -27,8 +32,16 @@ router.use(authorize('admin'));
 router.get('/bookings/organizers', getOrganizersWithStats);
 router.get('/bookings/:organizerId', getOrganizerBookings);
 
-// â”€â”€ Dashboard Stats â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Dashboard Stats ───────────────────────────────
 router.get('/stats', getAdminStats);
+
+// ── Expenses ───────────────────────────────────────
+router.route('/expenses')
+    .get(getExpenses)
+    .post(addExpense);
+
+router.route('/expenses/:id')
+    .delete(deleteExpense);
 
 
 // ── User Management ───────────────────────────────────────

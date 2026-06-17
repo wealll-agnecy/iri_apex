@@ -199,7 +199,17 @@ router.get("/event/:id/details", async (req, res) => {
     const eventId = req.params.id;
 
     const event = await Event.findById(eventId);
-    const eventName = event ? event.title : 'Unknown Event';
+    if (!event) {
+        return res.status(404).json({ message: 'Event not found' });
+    }
+
+    // SECURITY VERIFICATION: Ensure the event belongs to this organizer
+    const organizerId = req.user.id || req.user._id;
+    if (event.organizer.toString() !== organizerId.toString()) {
+        return res.status(403).json({ message: 'Not authorized to view this event' });
+    }
+
+    const eventName = event.title;
 
     const tickets = await Ticket.find({ eventId: eventId });
     const expenses = await Expense.find({ eventId: eventId });

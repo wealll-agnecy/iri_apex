@@ -12,5 +12,10 @@ export const getStaff = () => apiClient.get(`${BASE}/staff`);
 export const createStaff = (staffData) => apiClient.post(`${BASE}/staff`, staffData);
 export const deleteStaff = (id) => apiClient.delete(`${BASE}/staff/${id}`);
 
-// â”€â”€ Dashboard Statistics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Dashboard Statistics ───────────────────────────────
 export const getAdminStats = () => apiClient.get(`${BASE}/stats`);
+
+// ── Expenses ──────────────────────────────────────────
+export const getExpenses = () => apiClient.get(`${BASE}/expenses`);
+export const addExpense = (expenseData) => apiClient.post(`${BASE}/expenses`, expenseData);
+export const deleteExpense = (id) => apiClient.delete(`${BASE}/expenses/${id}`);
