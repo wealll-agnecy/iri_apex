@@ -251,7 +251,7 @@ const IriLanding = () => {
                   <li><span>✓</span> Access to all 5 mentor sessions</li>
                   <li><span>✓</span> All meals and refreshments included</li>
                   <li><span>✓</span> 5-Star Photo Session access</li>
-                  <li><span>✓</span> ISO Certified Certificate</li>
+
                 </ul>
               </div>
             </div>
